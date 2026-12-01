@@ -3,6 +3,7 @@ import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
+import { Route as RootRoute } from "@/routes/__root";
 import { Route as ProfileRoute } from "@/routes/profile";
 
 // Match routes without running loaders or rendering: loaders may need a server or
@@ -46,5 +47,31 @@ describe("App routing", () => {
     expect(redirectError).toMatchObject({
       options: { to: "/", replace: true },
     });
+  });
+
+  it.each(["/services", "/contact", "/auth"])(
+    "redirects public page %s to the launch countdown",
+    (pathname) => {
+      let redirectError: unknown;
+      try {
+        RootRoute.options.beforeLoad?.({ location: { pathname } } as never);
+      } catch (error) {
+        redirectError = error;
+      }
+      expect(redirectError).toMatchObject({
+        options: { to: "/", replace: true },
+      });
+    },
+  );
+
+  it("allows the countdown homepage and server API paths through", () => {
+    expect(() =>
+      RootRoute.options.beforeLoad?.({ location: { pathname: "/" } } as never),
+    ).not.toThrow();
+    expect(() =>
+      RootRoute.options.beforeLoad?.({
+        location: { pathname: "/api/guide" },
+      } as never),
+    ).not.toThrow();
   });
 });

@@ -1,20 +1,7 @@
 /** Share-preview images, sitemap and robots helpers (pure, SSR-safe). */
 
-/** Public pages listed in sitemap.xml. Sign-in, profile and API routes are left out on purpose. */
-export const SITEMAP_PATHS = [
-  "/",
-  "/services",
-  "/ai-workflow",
-  "/learning",
-  "/trading",
-  "/community",
-  "/assistant",
-  "/roadmap",
-  "/forex-trading",
-  "/leadership",
-  "/contact",
-  "/privacy",
-] as const;
+/** Only the launch countdown is public while the rest of the site is offline. */
+export const SITEMAP_PATHS = ["/"] as const;
 
 export type OgImage =
   "default" | "learning" | "trading" | "community" | "assistant";
