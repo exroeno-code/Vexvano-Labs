@@ -2240,11 +2240,25 @@ body:has(.signup-flow) .guide-widget-dock {
   line-height: 1.7;
 }
 .launch-countdown {
+  position: relative;
+  isolation: isolate;
   display: grid;
   width: min(100%, 39rem);
   margin: 0 auto;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.5rem, 1.2vw, 1rem);
+}
+.launch-countdown::before {
+  position: absolute;
+  z-index: -1;
+  inset: -0.55rem -0.35rem;
+  border-radius: 1.2rem;
+  background: linear-gradient(115deg, #ff3038, #f4c542 48%, #ff3038);
+  content: "";
+  opacity: 0.28;
+  filter: blur(22px);
+  animation: launch-countdown-glow 4s ease-in-out infinite alternate;
+  pointer-events: none;
 }
 .launch-countdown__unit {
   display: flex;
@@ -2286,6 +2300,130 @@ body:has(.signup-flow) .guide-widget-dock {
 .launch-date span {
   color: var(--launch-ink);
   font-weight: 600;
+}
+.launch-subscribe {
+  width: min(100%, 34rem);
+  margin: 2rem auto 0;
+}
+.launch-subscribe h2 {
+  margin: 0;
+  color: var(--launch-ink);
+  font-family: Archivo, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.launch-subscribe > p {
+  margin: 0.45rem 0 1rem;
+  color: var(--launch-muted);
+  font-size: 0.86rem;
+}
+.launch-subscribe__form {
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.35rem;
+  border: 1px solid rgb(244 197 66 / 48%);
+  border-radius: 0.8rem;
+  background: rgb(14 13 12 / 88%);
+}
+.launch-subscribe__form label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.launch-subscribe__form input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.75rem 0.85rem;
+  border: 0;
+  border-radius: 0.5rem;
+  outline: none;
+  background: transparent;
+  color: var(--launch-ink);
+  font: inherit;
+}
+.launch-subscribe__form input::placeholder {
+  color: #938b7e;
+}
+.launch-subscribe__form input:focus-visible {
+  box-shadow: 0 0 0 2px var(--launch-gold);
+}
+.launch-subscribe__form button {
+  min-height: 2.9rem;
+  padding: 0.7rem 1.15rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--launch-red);
+  color: #fff8e8;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+.launch-subscribe__form button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #e91f29;
+}
+.launch-subscribe__form button:focus-visible {
+  outline: 2px solid var(--launch-gold);
+  outline-offset: 3px;
+}
+.launch-subscribe__form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+.launch-subscribe__error {
+  margin: 0.75rem 0 0;
+  color: #ff8589;
+  font-size: 0.84rem;
+}
+.launch-subscribe__success {
+  padding: 0.95rem 1.1rem;
+  border: 1px solid rgb(244 197 66 / 48%);
+  border-radius: 0.75rem;
+  color: var(--launch-gold);
+  font-size: 0.95rem;
+}
+.launch-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 1.3rem auto 0;
+}
+.launch-share > span {
+  margin-right: 0.2rem;
+  color: var(--launch-muted);
+  font-size: 0.76rem;
+}
+.launch-share a {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgb(244 197 66 / 38%);
+  border-radius: 999px;
+  color: var(--launch-ink);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+.launch-share a:hover {
+  border-color: var(--launch-red);
+  background: rgb(255 48 56 / 12%);
+  color: var(--launch-gold);
+}
+.launch-share a:focus-visible {
+  outline: 2px solid var(--launch-gold);
+  outline-offset: 3px;
 }
 .launch-contact {
   display: inline-flex;
@@ -2332,6 +2470,16 @@ body:has(.signup-flow) .guide-widget-dock {
     transform: translate3d(3%, 2%, 0) scale(1.04);
   }
 }
+@keyframes launch-countdown-glow {
+  from {
+    opacity: 0.2;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 0.48;
+    transform: scale(1.015);
+  }
+}
 @keyframes launch-orbit {
   to {
     transform: rotate(360deg);
@@ -2364,6 +2512,12 @@ body:has(.signup-flow) .guide-widget-dock {
     font-size: 0.59rem;
     letter-spacing: 0.06em;
   }
+  .launch-subscribe__form {
+    flex-direction: column;
+  }
+  .launch-subscribe__form input {
+    min-height: 2.8rem;
+  }
   .launch-footer {
     align-items: flex-start;
     flex-direction: column;
@@ -2371,6 +2525,9 @@ body:has(.signup-flow) .guide-widget-dock {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .launch-countdown::before {
+    animation: none;
+  }
   .launch-page__wash,
   .launch-page__orbit--inner {
     animation: none;
