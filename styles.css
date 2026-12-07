@@ -2536,3 +2536,977 @@ body:has(.signup-flow) .guide-widget-dock {
     transition: none;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   VEXNOVA LABS — pre-launch editorial homepage
+   -------------------------------------------------------------------------- */
+.vexnova-site {
+  --vx-bg: #080b10;
+  --vx-panel: #101720;
+  --vx-panel-2: #0c1219;
+  --vx-line: rgba(231, 235, 229, .12);
+  --vx-text: #f2f1e9;
+  --vx-muted: #9ca6a9;
+  --vx-soft: #758187;
+  --vx-gold: #e6b94a;
+  --vx-blue: #8ca9f4;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--vx-bg);
+  color: var(--vx-text);
+  font-family: "Inter Tight", Inter, sans-serif;
+  scroll-behavior: smooth;
+}
+.vexnova-site::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.42), transparent 75%);
+  content: "";
+  pointer-events: none;
+}
+.vexnova-site__ambient {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: min(920px, 100svh);
+  overflow: hidden;
+  pointer-events: none;
+}
+.vexnova-site__particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .33;
+}
+.vexnova-site__ambient-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 77% 38%, rgba(57, 86, 139, .17), transparent 40%),
+    linear-gradient(180deg, transparent 58%, var(--vx-bg) 100%);
+}
+.vexnova-nav,
+.vexnova-hero,
+.vexnova-section,
+.vexnova-studio,
+.vexnova-contact,
+.vexnova-footer {
+  position: relative;
+  z-index: 1;
+  width: min(1240px, calc(100% - 64px));
+  margin-right: auto;
+  margin-left: auto;
+}
+.vexnova-nav {
+  display: flex;
+  min-height: 94px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--vx-line);
+}
+.vexnova-brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+  color: var(--vx-text);
+  text-decoration: none;
+}
+.vexnova-brand img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.vexnova-brand span {
+  font-family: Archivo, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.vexnova-brand b {
+  color: var(--vx-gold);
+  font-weight: 700;
+}
+.vexnova-nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3.2vw, 44px);
+  margin-left: auto;
+  color: #aab3b3;
+  font-size: 11px;
+}
+.vexnova-nav__links a,
+.vexnova-footer__links a {
+  transition: color .2s ease;
+}
+.vexnova-nav__links a:hover,
+.vexnova-footer__links a:hover {
+  color: var(--vx-gold);
+}
+.vexnova-nav__contact {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border: 1px solid rgba(230,185,74,.48);
+  color: #f2d98f;
+  font: 9px "JetBrains Mono", monospace;
+  letter-spacing: .05em;
+  transition: background .2s ease, border-color .2s ease;
+}
+.vexnova-nav__contact:hover {
+  border-color: var(--vx-gold);
+  background: rgba(230,185,74,.09);
+}
+.vexnova-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(310px, .72fr);
+  align-items: center;
+  gap: clamp(48px, 8vw, 110px);
+  padding-top: clamp(68px, 10vw, 135px);
+  padding-bottom: 34px;
+}
+.vexnova-hero__copy {
+  max-width: 750px;
+}
+.vexnova-kicker,
+.vexnova-overline {
+  color: #a6b0b0;
+  font: 9px "JetBrains Mono", monospace;
+  letter-spacing: .17em;
+}
+.vexnova-kicker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-wrap: wrap;
+}
+.vexnova-kicker > span:not(.vexnova-kicker__dot) {
+  color: #55646c;
+}
+.vexnova-kicker__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9db68b;
+  box-shadow: 0 0 0 4px rgba(157,182,139,.12);
+}
+.vexnova-hero h1 {
+  margin: 26px 0 24px;
+  color: var(--vx-text);
+  font: 700 clamp(52px, 6.5vw, 88px)/.99 Archivo, sans-serif;
+  letter-spacing: -.065em;
+}
+.vexnova-hero h1 em {
+  color: #d2d7d2;
+  font-weight: 500;
+  font-style: normal;
+}
+.vexnova-hero__intro {
+  max-width: 610px;
+  margin: 0;
+  color: #aab4b5;
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.85;
+}
+.vexnova-hero__actions,
+.vexnova-contact__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 25px;
+  margin-top: 33px;
+}
+.vexnova-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 17px;
+  font: 9px "JetBrains Mono", monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.vexnova-button:hover {
+  transform: translateY(-2px);
+}
+.vexnova-button--gold {
+  border: 1px solid #edc85d;
+  background: #e6b94a;
+  color: #13140f;
+}
+.vexnova-button--gold:hover {
+  background: #f1cb67;
+}
+.vexnova-button--outline {
+  border: 1px solid var(--vx-line);
+  color: #d2d9d4;
+}
+.vexnova-button--outline:hover {
+  border-color: rgba(230,185,74,.5);
+  background: rgba(255,255,255,.035);
+}
+.vexnova-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #aeb8b7;
+  font: 9px "JetBrains Mono", monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.vexnova-text-link:hover {
+  color: var(--vx-gold);
+}
+.vexnova-focus-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(23px, 3vw, 34px);
+  border: 1px solid rgba(230,185,74,.25);
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(129,154,212,.11), transparent 52%),
+    linear-gradient(145deg, rgba(18,27,37,.96), rgba(10,16,23,.97));
+  box-shadow: 0 26px 75px rgba(0,0,0,.22);
+}
+.vexnova-focus-card::after {
+  position: absolute;
+  top: 75px;
+  right: -90px;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(230,185,74,.08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px rgba(230,185,74,.018), 0 0 0 52px rgba(230,185,74,.012);
+  content: "";
+  pointer-events: none;
+}
+.vexnova-focus-card__top,
+.vexnova-primary-offer__meta,
+.vexnova-focus-card__price,
+.vexnova-primary-offer__side {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.vexnova-focus-card__top {
+  color: #96a2a5;
+  font: 8px "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+}
+.vexnova-status {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 2px;
+  padding: 5px 8px;
+  font: 7px "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+  line-height: 1.3;
+}
+.vexnova-status--pilot {
+  border-color: rgba(230,185,74,.42);
+  background: rgba(230,185,74,.08);
+  color: #f0d68e;
+}
+.vexnova-status--interest {
+  border-color: rgba(140,169,244,.35);
+  background: rgba(140,169,244,.07);
+  color: #b4c7ff;
+}
+.vexnova-status--proposed {
+  border-color: rgba(255,255,255,.14);
+  color: #b1bbbd;
+}
+.vexnova-status--idea {
+  border-style: dashed;
+  border-color: rgba(255,255,255,.16);
+  color: #929da1;
+}
+.vexnova-focus-card__symbol {
+  display: grid;
+  width: 49px;
+  height: 49px;
+  place-items: center;
+  margin-top: 32px;
+  border: 1px solid rgba(230,185,74,.25);
+  color: var(--vx-gold);
+  background: rgba(230,185,74,.055);
+}
+.vexnova-focus-card .vexnova-overline {
+  margin-top: 28px;
+  color: #d2b96d;
+}
+.vexnova-focus-card h2 {
+  position: relative;
+  z-index: 1;
+  max-width: 290px;
+  margin: 12px 0 11px;
+  font: 600 30px/1.04 Archivo, sans-serif;
+  letter-spacing: -.04em;
+}
+.vexnova-focus-card__body {
+  position: relative;
+  z-index: 1;
+  max-width: 360px;
+  color: #9daaad;
+  font-size: 11px;
+  line-height: 1.75;
+}
+.vexnova-focus-card__price {
+  position: relative;
+  z-index: 1;
+  align-items: end;
+  margin-top: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--vx-line);
+  border-bottom: 1px solid var(--vx-line);
+}
+.vexnova-focus-card__price span,
+.vexnova-primary-offer__side span {
+  color: #7f8d91;
+  font: 7px "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+}
+.vexnova-focus-card__price strong {
+  color: #f1d98e;
+  font: 600 20px Archivo, sans-serif;
+}
+.vexnova-focus-card__link,
+.vexnova-primary-offer__side a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: #e9d18a;
+  font: 9px "JetBrains Mono", monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.vexnova-focus-card__link:hover,
+.vexnova-primary-offer__side a:hover {
+  color: #fff0bd;
+}
+.vexnova-focus-card__note {
+  position: relative;
+  z-index: 1;
+  margin-top: 16px;
+  color: #76848a;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.vexnova-hero__foot {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px 24px;
+  flex-wrap: wrap;
+  margin-top: clamp(48px, 6vw, 76px);
+  padding-top: 18px;
+  border-top: 1px solid var(--vx-line);
+  color: #8c999c;
+  font-size: 9px;
+}
+.vexnova-hero__foot b {
+  margin-right: 8px;
+  color: #d1d6d1;
+  font: 7px "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+}
+.vexnova-hero__foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b8c3c0;
+  font: 8px "JetBrains Mono", monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.vexnova-hero__foot a:hover {
+  color: var(--vx-gold);
+}
+.vexnova-section {
+  padding-top: clamp(92px, 11vw, 145px);
+  padding-bottom: clamp(82px, 10vw, 130px);
+  border-top: 1px solid var(--vx-line);
+}
+.vexnova-section__heading {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(260px, .6fr);
+  column-gap: 50px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+.vexnova-section__heading .vexnova-overline {
+  grid-column: 1 / -1;
+  margin-bottom: 16px;
+  color: #d0b46b;
+}
+.vexnova-section__heading h2 {
+  max-width: 720px;
+  margin: 0;
+  font: 600 clamp(38px, 5vw, 61px)/.99 Archivo, sans-serif;
+  letter-spacing: -.055em;
+}
+.vexnova-section__heading > p:last-child {
+  max-width: 430px;
+  margin: 0 0 3px auto;
+  color: var(--vx-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.vexnova-primary-offer {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 190px;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid rgba(230,185,74,.26);
+  background: linear-gradient(100deg, rgba(230,185,74,.065), rgba(17,25,34,.85) 40%, rgba(17,25,34,.85));
+}
+.vexnova-primary-offer__index {
+  color: #d7b85e;
+  font: 11px "JetBrains Mono", monospace;
+}
+.vexnova-primary-offer__meta {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.vexnova-primary-offer__meta .vexnova-overline {
+  color: #94a1a5;
+}
+.vexnova-primary-offer__main h3 {
+  max-width: 630px;
+  margin: 24px 0 14px;
+  font: 600 clamp(25px, 3vw, 36px)/1.04 Archivo, sans-serif;
+  letter-spacing: -.04em;
+}
+.vexnova-primary-offer__main > p {
+  max-width: 720px;
+  margin: 0;
+  color: #a5afb0;
+  font-size: 12px;
+  line-height: 1.85;
+}
+.vexnova-primary-offer__examples {
+  display: flex;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+}
+.vexnova-primary-offer__examples span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #bac4bf;
+  font-size: 9px;
+}
+.vexnova-primary-offer__examples svg {
+  color: #d8b95d;
+}
+.vexnova-primary-offer__side {
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 22px;
+  border-left: 1px solid var(--vx-line);
+}
+.vexnova-primary-offer__side strong {
+  color: #f0d88f;
+  font: 600 23px Archivo, sans-serif;
+}
+.vexnova-primary-offer__side a {
+  margin-top: 14px;
+  font-size: 8px;
+}
+.vexnova-workstreams {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 14px;
+  border: 1px solid var(--vx-line);
+  border-right: 0;
+  border-bottom: 0;
+}
+.vexnova-workstream {
+  display: flex;
+  min-height: 270px;
+  flex-direction: column;
+  border-right: 1px solid var(--vx-line);
+  border-bottom: 1px solid var(--vx-line);
+  padding: 22px 20px;
+  background: rgba(255,255,255,.012);
+}
+.vexnova-workstream__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #7e8c92;
+}
+.vexnova-workstream__top > span {
+  font: 9px "JetBrains Mono", monospace;
+}
+.vexnova-workstream__top svg {
+  color: #b3c0bc;
+}
+.vexnova-workstream__body {
+  margin-top: auto;
+  padding-top: 34px;
+}
+.vexnova-workstream__body h3 {
+  margin: 15px 0 9px;
+  font: 600 20px/1.08 Archivo, sans-serif;
+  letter-spacing: -.025em;
+}
+.vexnova-workstream__body p {
+  margin: 0;
+  color: #97a3a5;
+  font-size: 10px;
+  line-height: 1.75;
+}
+.vexnova-work-note {
+  margin: 17px 0 0;
+  color: #78858a;
+  font: 8px "JetBrains Mono", monospace;
+  line-height: 1.8;
+}
+.vexnova-section--approach {
+  background: linear-gradient(180deg, transparent, rgba(19,28,39,.42), transparent);
+}
+.vexnova-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--vx-line);
+  border-bottom: 1px solid var(--vx-line);
+}
+.vexnova-step {
+  min-height: 225px;
+  padding: 24px 28px 30px 0;
+}
+.vexnova-step + .vexnova-step {
+  padding-left: 28px;
+  border-left: 1px solid var(--vx-line);
+}
+.vexnova-step__number {
+  color: #d1b35d;
+  font: 10px "JetBrains Mono", monospace;
+}
+.vexnova-step h3 {
+  margin: 40px 0 12px;
+  font: 600 23px Archivo, sans-serif;
+  letter-spacing: -.03em;
+}
+.vexnova-step p {
+  max-width: 300px;
+  margin: 0;
+  color: #9ca8aa;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.vexnova-principle {
+  display: flex;
+  max-width: 820px;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 25px;
+  padding: 17px 19px;
+  border: 1px solid rgba(140,169,244,.18);
+  background: rgba(140,169,244,.045);
+}
+.vexnova-principle svg {
+  flex: 0 0 auto;
+  color: #a9bdf8;
+}
+.vexnova-principle p {
+  margin: 0;
+  color: #9eabad;
+  font-size: 10px;
+  line-height: 1.8;
+}
+.vexnova-principle b {
+  color: #e3e8e0;
+}
+.vexnova-studio {
+  padding: clamp(76px, 9vw, 110px) 0;
+  border-top: 1px solid var(--vx-line);
+  border-bottom: 1px solid var(--vx-line);
+}
+.vexnova-studio__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, .8fr);
+  gap: 70px;
+}
+.vexnova-studio__grid .vexnova-overline {
+  color: #d0b46b;
+}
+.vexnova-studio h2 {
+  margin: 20px 0 0;
+  font: 600 clamp(39px, 5vw, 60px)/1 Archivo, sans-serif;
+  letter-spacing: -.055em;
+}
+.vexnova-studio h2 em {
+  color: #b8c5c1;
+  font-weight: 500;
+  font-style: normal;
+}
+.vexnova-studio__copy p {
+  margin: 0 0 17px;
+  color: #a3adae;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.vexnova-studio__places {
+  display: flex;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 19px;
+  border-top: 1px solid var(--vx-line);
+}
+.vexnova-studio__places span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c0c8c0;
+  font: 8px "JetBrains Mono", monospace;
+  letter-spacing: .12em;
+}
+.vexnova-studio__places i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--vx-gold);
+}
+.vexnova-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, .72fr);
+  gap: clamp(38px, 7vw, 90px);
+  padding-top: clamp(82px, 10vw, 125px);
+  padding-bottom: clamp(82px, 10vw, 125px);
+}
+.vexnova-contact__main .vexnova-overline {
+  color: #d0b46b;
+}
+.vexnova-contact h2 {
+  margin: 20px 0 16px;
+  font: 600 clamp(44px, 5.7vw, 70px)/.99 Archivo, sans-serif;
+  letter-spacing: -.06em;
+}
+.vexnova-contact h2 em {
+  color: #c2cbc4;
+  font-weight: 500;
+  font-style: normal;
+}
+.vexnova-contact__main > p:not(.vexnova-overline) {
+  max-width: 560px;
+  margin: 0;
+  color: #a3aeaf;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.vexnova-launch-panel {
+  align-self: center;
+  padding: 25px;
+  border: 1px solid var(--vx-line);
+  background: var(--vx-panel-2);
+}
+.vexnova-launch-panel > .vexnova-overline {
+  color: #d0b46b;
+}
+.vexnova-launch-panel h3 {
+  margin: 12px 0 19px;
+  color: #dce2d9;
+  font: 500 13px Archivo, sans-serif;
+}
+.vexnova-launch-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--vx-line);
+  border-bottom: 1px solid var(--vx-line);
+}
+.vexnova-launch-countdown > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 8px 13px 0;
+}
+.vexnova-launch-countdown > div + div {
+  padding-left: 10px;
+  border-left: 1px solid var(--vx-line);
+}
+.vexnova-launch-countdown strong {
+  color: #f0d78b;
+  font: 600 25px Archivo, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.vexnova-launch-countdown span {
+  color: #7d898d;
+  font: 7px "JetBrains Mono", monospace;
+  letter-spacing: .07em;
+}
+.vexnova-launch-panel__note {
+  margin: 13px 0 12px;
+  color: #9ca7a8;
+  font-size: 9px;
+}
+.vexnova-subscribe {
+  display: flex;
+  align-items: stretch;
+  gap: 7px;
+}
+.vexnova-subscribe input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 11px;
+  border: 1px solid rgba(255,255,255,.14);
+  outline: none;
+  background: #080d12;
+  color: var(--vx-text);
+  font-size: 10px;
+}
+.vexnova-subscribe input:focus {
+  border-color: rgba(230,185,74,.65);
+  box-shadow: 0 0 0 3px rgba(230,185,74,.08);
+}
+.vexnova-subscribe input::placeholder {
+  color: #677479;
+}
+.vexnova-subscribe button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #e6b94a;
+  background: #e6b94a;
+  color: #11150e;
+  font: 8px "JetBrains Mono", monospace;
+  cursor: pointer;
+}
+.vexnova-subscribe button:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+.vexnova-subscribe-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid rgba(145,184,141,.28);
+  background: rgba(145,184,141,.06);
+  color: #b9d3b2;
+  font-size: 10px;
+}
+.vexnova-subscribe-error {
+  margin-top: 9px;
+  color: #f0a69d;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.vexnova-footer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px 40px;
+  padding-top: 21px;
+  padding-bottom: 27px;
+  border-top: 1px solid var(--vx-line);
+}
+.vexnova-footer__links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px 25px;
+  flex-wrap: wrap;
+  color: #a0acad;
+  font-size: 9px;
+}
+.vexnova-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.vexnova-footer > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #647277;
+  font: 7px "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+}
+@media (max-width: 960px) {
+  .vexnova-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .75fr);
+    gap: 38px;
+  }
+  .vexnova-workstreams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vexnova-workstream {
+    min-height: 235px;
+  }
+  .vexnova-primary-offer {
+    grid-template-columns: 35px minmax(0, 1fr) 160px;
+    gap: 15px;
+  }
+}
+@media (max-width: 720px) {
+  .vexnova-nav,
+  .vexnova-hero,
+  .vexnova-section,
+  .vexnova-studio,
+  .vexnova-contact,
+  .vexnova-footer {
+    width: min(100% - 36px, 560px);
+  }
+  .vexnova-nav {
+    min-height: 76px;
+  }
+  .vexnova-nav__links {
+    display: none;
+  }
+  .vexnova-nav__contact {
+    padding: 9px 10px;
+    font-size: 7px;
+  }
+  .vexnova-brand img {
+    width: 31px;
+    height: 31px;
+  }
+  .vexnova-brand span {
+    font-size: 11px;
+  }
+  .vexnova-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 75px;
+  }
+  .vexnova-hero h1 {
+    font-size: clamp(45px, 12vw, 64px);
+    line-height: 1;
+  }
+  .vexnova-hero__intro {
+    font-size: 13px;
+  }
+  .vexnova-focus-card {
+    max-width: 520px;
+  }
+  .vexnova-hero__foot {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 4px;
+  }
+  .vexnova-section {
+    padding-top: 73px;
+    padding-bottom: 76px;
+  }
+  .vexnova-section__heading {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .vexnova-section__heading .vexnova-overline {
+    margin-bottom: 0;
+  }
+  .vexnova-section__heading h2 {
+    font-size: 40px;
+  }
+  .vexnova-section__heading > p:last-child {
+    margin: 0;
+  }
+  .vexnova-primary-offer {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .vexnova-primary-offer__side {
+    align-items: flex-start;
+    padding: 17px 0 0;
+    border-top: 1px solid var(--vx-line);
+    border-left: 0;
+  }
+  .vexnova-workstreams {
+    grid-template-columns: 1fr;
+    border-right: 1px solid var(--vx-line);
+  }
+  .vexnova-workstream {
+    min-height: 0;
+    padding: 22px;
+  }
+  .vexnova-workstream__body {
+    padding-top: 28px;
+  }
+  .vexnova-steps {
+    grid-template-columns: 1fr;
+  }
+  .vexnova-step {
+    min-height: 0;
+    padding: 22px 0;
+  }
+  .vexnova-step + .vexnova-step {
+    padding-left: 0;
+    border-top: 1px solid var(--vx-line);
+    border-left: 0;
+  }
+  .vexnova-step h3 {
+    margin-top: 18px;
+  }
+  .vexnova-studio {
+    padding: 72px 0;
+  }
+  .vexnova-studio__grid,
+  .vexnova-contact {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .vexnova-studio__grid {
+    gap: 24px;
+  }
+  .vexnova-studio h2,
+  .vexnova-contact h2 {
+    font-size: 43px;
+  }
+  .vexnova-launch-panel {
+    padding: 19px;
+  }
+  .vexnova-subscribe {
+    flex-direction: column;
+  }
+  .vexnova-subscribe button {
+    min-height: 42px;
+  }
+  .vexnova-footer {
+    grid-template-columns: 1fr;
+    padding-top: 20px;
+  }
+  .vexnova-footer__links {
+    justify-content: flex-start;
+    gap: 13px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vexnova-site {
+    scroll-behavior: auto;
+  }
+  .vexnova-nav__contact,
+  .vexnova-button,
+  .vexnova-nav__links a,
+  .vexnova-footer__links a {
+    transition: none;
+  }
+}
