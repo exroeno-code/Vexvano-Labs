@@ -7,7 +7,6 @@ import {
   Bot,
   Building2,
   Check,
-  Cpu,
   GraduationCap,
   ShieldCheck,
   Workflow,
