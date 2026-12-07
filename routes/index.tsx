@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CountdownPage } from "@/components/vexon/CountdownPage";
 
-const TITLE = "Vexnova Labs — Launching 28 December 2026";
+const TITLE = "VEXNOVA LABS — Useful ideas. Real-world progress.";
 const DESCRIPTION =
-  "Vexnova Labs is preparing a new chapter. Follow the countdown to our website launch on 28 December 2026 at 9:00 a.m. East Africa Time.";
+  "VEXNOVA LABS develops practical digital solutions and offers a human-led AI Workflow Audit and Sprint. Follow the website launch countdown for 28 December 2026.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CountdownPage,
