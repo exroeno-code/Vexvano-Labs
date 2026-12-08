@@ -127,6 +127,7 @@ export function LaunchHomePreview() {
         </a>
 
         <nav className="launch-home__nav" aria-label="Main navigation">
+          <a href="#top">Home</a>
           <a href="#about">About</a>
           <a href="#catalogue">Services</a>
           <a href="#enquiry">Contact</a>
