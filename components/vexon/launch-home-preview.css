@@ -930,14 +930,31 @@
     min-height: 75px;
   }
 
-  .launch-home__nav {
-    display: none;
+  .launch-home__header {
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .launch-home__wordmark {
+    order: 1;
   }
 
   .launch-home__header-action {
+    order: 2;
     min-height: 39px;
     padding: 0 11px;
     font-size: 10px;
+  }
+
+  .launch-home__nav {
+    display: flex;
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--home-line);
+    font-size: 11px;
   }
 
   .launch-home__wordmark-mark {
