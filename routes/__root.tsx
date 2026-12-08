@@ -62,7 +62,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   {
     beforeLoad: ({ location }) => {
-      if (location.pathname !== "/" && location.pathname !== "/launch-preview" && !location.pathname.startsWith("/api/")) {
+      const previewRoutes = new Set(["/launch-preview", "/services-preview"]);
+      if (
+        location.pathname !== "/" &&
+        !previewRoutes.has(location.pathname) &&
+        !location.pathname.startsWith("/api/")
+      ) {
         throw redirect({ to: "/", replace: true });
       }
     },
