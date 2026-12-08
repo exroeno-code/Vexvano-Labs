@@ -380,7 +380,7 @@ export function LaunchHomePreview() {
           <a href="#about">About</a>
           <a href="/services-preview">Services</a>
           <a href="#enquiry">Contact</a>
-          <a href="/privacy">Privacy</a>
+          <span className="launch-home__footer-pending">Privacy notice pending approval</span>
         </div>
         <p>© VEXNOVA LABS</p>
         <a className="launch-home__footer-countdown" href="/">
